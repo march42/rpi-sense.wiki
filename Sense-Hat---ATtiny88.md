@@ -1,0 +1,73 @@
+##	Sense Hat ATtiny88 I2C slave
+
+Embedded ATtiny88 controlling LED2472G shift register, joystick and ID EEPROM write protection, I2C slave address 0x46.
+
+* Micro Controller ATtiny88 [manufacturer data sheet](ATtiny88__doc8008.pdf)
+* LED shift register LED2472G [manufacturer data sheet](LED2472G__en.DM00084263.pdf)
+* Serial ID EEPROM CAT24C32 [manufacturer data sheet](CAT24C32-D.PDF)
+
+### Registers of I2C slave
+
+- 0xF0 I2C_WAI Who-Am-I (read only) - I2C_ID 's', 0x73
+- 0xF1 I2C_VER Version (read only) - firmware version
+- 0xF2 I2C_KEYS Joystick (read only) - joystick status (0,0,0,C,CTR,A,B,D)
+- 0xF3 I2C_EE_WP ID EEPROM write protect (read write) - disable EEPROM write protection
+- 0xF4 I2C_WDT Watchdog Control Register (read write) - watchdog control register wdt_reg
+
+- 0x00-0x07 line1 col1-8 red
+- 0x08-0x0F line1 col1-8 green
+- 0x10-0x17 line1 col1-8 blue
+- 0x18-0x1F line2 col1-8 red
+- 0x20-0x27 line2 col1-8 green
+- 0x28-0x2F line2 col1-8 blue
+- 0x30-0x37 line3 col1-8 red
+- 0x38-0x3F line3 col1-8 green
+- 0x40-0x47 line3 col1-8 blue
+- 0x48-0x4F line4 col1-8 red
+- 0x50-0x57 line4 col1-8 green
+- 0x58-0x5F line4 col1-8 blue
+- 0x60-0x67 line5 col1-8 red
+- 0x68-0x6F line5 col1-8 green
+- 0x70-0x77 line5 col1-8 blue
+- 0x78-0x7F line6 col1-8 red
+- 0x80-0x87 line6 col1-8 green
+- 0x88-0x8F line6 col1-8 blue
+- 0x90-0x97 line7 col1-8 red
+- 0x98-0x9F line7 col1-8 green
+- 0xA0-0xA7 line7 col1-8 blue
+- 0xA8-0xAF line8 col1-8 red
+- 0xB0-0xB7 line8 col1-8 green
+- 0xB8-0xBF line8 col1-8 blue
+
+### Raspberry Pi GPIO connection
+
+Reading and writing with wiringPi is possible.
+
+#### Reseting ATtiny88 with wiringPi
+
+Following will RESET the ATtiny88 using the pin GPIO25 connected to PC6_PROG_RST_N.
+Writing pin to 0 activates RESET and holds device in reset.
+Writing pin to 1 releases RESET and restarts the device.
+```
+gpio -g mode 25 OUT
+gpio -g write 25 0
+gpio -g write 25 1
+```
+
+#### GPIO23 - KEYS_INT
+
+Set after key input has changed.
+Cleared after input has been read through I2C.
+
+#### GPIO24 - FRAME_INT
+
+Cleared, while shifting frame to LED register.
+Set, after finishing at lframeend.
+
+#### GPIO8, GPIO9, GPIO10, GPIO11, GPIO25 - in circuit serial proramming
+
+GPIO8 =CS select ATtiny88 serial device.
+GPIO9 =MISO, GPIO10 =MOSI and GPIO11 =SCK are SPI serial interface.
+GPIO25 =RESET activate ICSP interface. RESET of ATtiny88 is active-low, switch on pull up resistor prevents permanent hold.
+
+ICSP example with avrdude `sudo avrdude -c linuxspi -p t88 -P /dev/spidev0.0 -U flash:w:rpi-sense.hex`
