@@ -8,36 +8,37 @@ Embedded ATtiny88 controlling LED2472G shift register, joystick and ID EEPROM wr
 
 ### Registers of I2C slave
 
-- 0xF0 I2C_WAI Who-Am-I (read only) - I2C_ID 's', 0x73
-- 0xF1 I2C_VER Version (read only) - firmware version
-- 0xF2 I2C_KEYS Joystick (read only) - joystick status (0,0,0,C,CTR,A,B,D)
-- 0xF3 I2C_EE_WP ID EEPROM write protect (read write) - disable EEPROM write protection
-- 0xF4 I2C_WDT Watchdog Control Register (read write) - watchdog control register wdt_reg
-
-- 0x00-0x07 line1 col1-8 red
-- 0x08-0x0F line1 col1-8 green
-- 0x10-0x17 line1 col1-8 blue
-- 0x18-0x1F line2 col1-8 red
-- 0x20-0x27 line2 col1-8 green
-- 0x28-0x2F line2 col1-8 blue
-- 0x30-0x37 line3 col1-8 red
-- 0x38-0x3F line3 col1-8 green
-- 0x40-0x47 line3 col1-8 blue
-- 0x48-0x4F line4 col1-8 red
-- 0x50-0x57 line4 col1-8 green
-- 0x58-0x5F line4 col1-8 blue
-- 0x60-0x67 line5 col1-8 red
-- 0x68-0x6F line5 col1-8 green
-- 0x70-0x77 line5 col1-8 blue
-- 0x78-0x7F line6 col1-8 red
-- 0x80-0x87 line6 col1-8 green
-- 0x88-0x8F line6 col1-8 blue
-- 0x90-0x97 line7 col1-8 red
-- 0x98-0x9F line7 col1-8 green
-- 0xA0-0xA7 line7 col1-8 blue
-- 0xA8-0xAF line8 col1-8 red
-- 0xB0-0xB7 line8 col1-8 green
-- 0xB8-0xBF line8 col1-8 blue
+| register **adress** | register **name** | **read/write** | **description** and return |
+|:---:|:--- |:---:|:--- |
+| 0xF0 | I2C_WAI Who-Am-I | read only | I2C_ID 's', 0x73 |
+| 0xF1 | I2C_VER Version | read only | firmware version |
+| 0xF2 | I2C_KEYS Joystick | read only | joystick status (0,0,0,C,CTR,A,B,D) |
+| 0xF3 | I2C_EE_WP ID EEPROM write protect | read/write | disable EEPROM write protection |
+| 0xF4 | I2C_WDT Watchdog Control Register | read/write | watchdog control register wdt_reg |
+| 0x00-0x07 | red 1-8 | read/write | line1 col1-8 red |
+| 0x08-0x0F | green 1-8 | read/write | line1 col1-8 green |
+| 0x10-0x17 | blue 1-8 | read/write | line1 col1-8 blue |
+| 0x18-0x1F | red 9-16 | read/write | line2 col1-8 red |
+| 0x20-0x27 | green 9-16 | read/write | line2 col1-8 green |
+| 0x28-0x2F | blue 9-16 | read/write | line2 col1-8 blue |
+| 0x30-0x37 | red 17-24 | read/write | line3 col1-8 red |
+| 0x38-0x3F | green 17-24 | read/write | line3 col1-8 green |
+| 0x40-0x47 | blue 17-24 | read/write | line3 col1-8 blue |
+| 0x48-0x4F | red 25-32 | read/write | line4 col1-8 red |
+| 0x50-0x57 | green 25-32 | read/write | line4 col1-8 green |
+| 0x58-0x5F | blue 25-32 | read/write | line4 col1-8 blue |
+| 0x60-0x67 | red 33-40 | read/write | line5 col1-8 red |
+| 0x68-0x6F | green 33-40 | read/write | line5 col1-8 green |
+| 0x70-0x77 | blue 33-40 | read/write | line5 col1-8 blue |
+| 0x78-0x7F | red 41-48 | read/write | line6 col1-8 red |
+| 0x80-0x87 | green 41-48 | read/write | line6 col1-8 green |
+| 0x88-0x8F | blue 41-48 | read/write | line6 col1-8 blue |
+| 0x90-0x97 | red 49-56 | read/write | line7 col1-8 red |
+| 0x98-0x9F | green 49-56 | read/write | line7 col1-8 green |
+| 0xA0-0xA7 | blue 49-56 | read/write | line7 col1-8 blue |
+| 0xA8-0xAF | red 57-63 | read/write | line8 col1-8 red |
+| 0xB0-0xB7 | green 57-63 | read/write | line8 col1-8 green |
+| 0xB8-0xBF | blue 57-63 | read/write | line8 col1-8 blue |
 
 ### Raspberry Pi GPIO connection
 
