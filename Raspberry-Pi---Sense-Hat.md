@@ -17,21 +17,21 @@ originally designed for the [Astro-Pi project](https://astro-pi.org/).
 For specifics on the EEPROM, layout and tools
 see [EEPROM utils](https://github.com/raspberrypi/hats)
 
-### [Inertial Measurement Sensor IMU](Sense-Hat---LSM9DS1.md)
+### [Inertial Measurement Sensor IMU](Sense-Hat---LSM9DS1)
 * LSM9DS1 inertial measurement sensor
 * i2c slave address 0x1c and 0x6a
 
 ### Environmental Sensors
 
-#### [pressure and temperature](Sense-Hat---LPS25H.md)
+#### [pressure and temperature](Sense-Hat---LPS25H)
 * LPS25H environmental sensor
 * i2c slave address 0x5c
 
-#### [humidity and temperature](Sense-Hat---HTS221.md)
+#### [humidity and temperature](Sense-Hat---HTS221)
 * HTS221 environmental sensor
 * i2c slave address 0x5f
 
-### [LED matrix and joystick](Sense-Hat---ATtiny88.md)
+### [LED matrix and joystick](Sense-Hat---ATtiny88)
 Connected to ATtiny88 and controlled over I2C bus.
 * i2c slave address 0x46
 * joystick interrupt output
@@ -66,11 +66,11 @@ gpio -g write 25 1
 
 GPIO2 =SDA and GPIO3 =SCL connected to I2C slave devices.
 
-* SLA 0x1C - [LSM9DS1 IMU accelerometer and gyroscope](Sense-Hat---LSM9DS1.md)
-* SLA 0x46 - [ATtiny88 controlling LED matrix, joystick and EEPROM write protection](Sense-Hat---ATtiny88.md)
-* SLA 0x5C - [LPS25H environmental pressure and temperature sensor](Sense-Hat---LPS25H.md)
-* SLA 0x5F - [HTS221 environmental humidity and temperature sensor](Sense-Hat---HTS221.md)
-* SLA 0x6A - [LSM9DS1 IMU magnetometer](Sense-Hat---LSM9DS1.md)
+* SLA 0x1C - [LSM9DS1 IMU accelerometer and gyroscope](Sense-Hat---LSM9DS1)
+* SLA 0x46 - [ATtiny88 controlling LED matrix, joystick and EEPROM write protection](Sense-Hat---ATtiny88)
+* SLA 0x5C - [LPS25H environmental pressure and temperature sensor](Sense-Hat---LPS25H)
+* SLA 0x5F - [HTS221 environmental humidity and temperature sensor](Sense-Hat---HTS221)
+* SLA 0x6A - [LSM9DS1 IMU magnetometer](Sense-Hat---LSM9DS1)
 
 ### GPIO23 - KEYS_INT
 
