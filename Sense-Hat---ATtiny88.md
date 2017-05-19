@@ -39,6 +39,20 @@ Embedded ATtiny88 controlling LED2472G shift register, joystick and ID EEPROM wr
 | 0xA8-0xAF | red 57-63 | read/write | line8 col1-8 red |
 | 0xB0-0xB7 | green 57-63 | read/write | line8 col1-8 green |
 | 0xB8-0xBF | blue 57-63 | read/write | line8 col1-8 blue |
+| fw=A0 0xE0 | PINA | read/write | PORTA input |
+| fw=A0 0xE1 | DDRA | read/write | PORTA data direction |
+| fw=A0 0xE2 | PORTA | read/write | PORTA pin data |
+| fw=A0 0xE3 | PINB | read/write | PORTB input |
+| fw=A0 0xE4 | DDRB | read/write | PORTB data direction |
+| fw=A0 0xE5 | PORTB | read/write | PORTB pin data |
+| fw=A0 0xE6 | PINC | read/write | PORTC input |
+| fw=A0 0xE7 | DDRC | read/write | PORTC data direction |
+| fw=A0 0xE8 | PORTC | read/write | PORTC pin data |
+| fw=A0 0xE9 | PIND | read/write | PORTD input |
+| fw=A0 0xEA | DDRD | read/write | PORTD data direction |
+| fw=A0 0xEB | PORTD | read/write | PORTD pin data |
+
+Only with special debug firmware version 0xA0 the PINx,DDRx,PORTx registers are accessible.
 
 ### Raspberry Pi GPIO connection
 
@@ -72,3 +86,32 @@ GPIO9 =MISO, GPIO10 =MOSI and GPIO11 =SCK are SPI serial interface.
 GPIO25 =RESET activate ICSP interface. RESET of ATtiny88 is active-low, switch on pull up resistor prevents permanent hold.
 
 ICSP example with avrdude `sudo avrdude -c linuxspi -p t88 -P /dev/spidev0.0 -U flash:w:rpi-sense.hex`
+
+### ATtiny88 Firmware
+
+#### Pin Usage
+
+* EE_WP - PB0
+* KEYS_INT - PB6
+* FRAME_INT - PB7
+* LED_SDO - PC0
+* LED_CLKR - PC1
+* LED_LE - PC2
+* LED_SDI - PC3
+* SDA - PC4
+* SCL - PC5
+* LED_OE_N - PC7
+* COLUMN_ENABLE1 - PD7
+* COLUMN_ENABLE2 - PD6
+* COLUMN_ENABLE3 - PD5
+* COLUMN_ENABLE4 - PD4
+* COLUMN_ENABLE5 - PD3
+* COLUMN_ENABLE6 - PD2
+* COLUMN_ENABLE7 - PD1
+* COLUMN_ENABLE8 - PD0
+
+#### Register Usage
+
+* r24 - LINE, PARAM
+* r25 - PWM
+* r26 - I2C_OFF
