@@ -14,7 +14,9 @@ Embedded ATtiny88 controlling LED2472G shift register, joystick and ID EEPROM wr
 | 0xF1 | I2C_VER Version | read only | firmware version |
 | 0xF2 | I2C_KEYS Joystick | read only | joystick status (0,0,0,C,CTR,A,B,D) |
 | 0xF3 | I2C_EE_WP ID EEPROM write protect | read/write | disable EEPROM write protection |
-| 0xF4 | I2C_WDT Watchdog Control Register | read/write | watchdog control register wdt_reg |
+| 0xF4 | WDTCSR Watchdog Control Register | read/write | watchdog timer control register wdt_reg |
+| 0xF5 | SMCR Sleep Mode Control Register | read/write | sleep mode control register |
+| 0xF6 | I2C_WDC | read only | watchdog interrupt counter |
 | 0x00-0x07 | red 1-8 | read/write | line1 col1-8 red |
 | 0x08-0x0F | green 1-8 | read/write | line1 col1-8 green |
 | 0x10-0x17 | blue 1-8 | read/write | line1 col1-8 blue |
@@ -39,20 +41,24 @@ Embedded ATtiny88 controlling LED2472G shift register, joystick and ID EEPROM wr
 | 0xA8-0xAF | red 57-63 | read/write | line8 col1-8 red |
 | 0xB0-0xB7 | green 57-63 | read/write | line8 col1-8 green |
 | 0xB8-0xBF | blue 57-63 | read/write | line8 col1-8 blue |
-| fw=A0 0xE0 | PINA | read/write | PORTA input |
-| fw=A0 0xE1 | DDRA | read/write | PORTA data direction |
-| fw=A0 0xE2 | PORTA | read/write | PORTA pin data |
-| fw=A0 0xE3 | PINB | read/write | PORTB input |
-| fw=A0 0xE4 | DDRB | read/write | PORTB data direction |
-| fw=A0 0xE5 | PORTB | read/write | PORTB pin data |
-| fw=A0 0xE6 | PINC | read/write | PORTC input |
-| fw=A0 0xE7 | DDRC | read/write | PORTC data direction |
-| fw=A0 0xE8 | PORTC | read/write | PORTC pin data |
-| fw=A0 0xE9 | PIND | read/write | PORTD input |
-| fw=A0 0xEA | DDRD | read/write | PORTD data direction |
-| fw=A0 0xEB | PORTD | read/write | PORTD pin data |
+| fw=A0 0xE0 | PINA | read | PORTA input |
+| fw=A0 0xE1 | DDRA | read | PORTA data direction |
+| fw=A0 0xE2 | PORTA | read | PORTA pin data |
+| fw=A0 0xE3 | PINB | read | PORTB input |
+| fw=A0 0xE4 | DDRB | read | PORTB data direction |
+| fw=A0 0xE5 | PORTB | read | PORTB pin data |
+| fw=A0 0xE6 | PINC | read | PORTC input |
+| fw=A0 0xE7 | DDRC | read | PORTC data direction |
+| fw=A0 0xE8 | PORTC | read | PORTC pin data |
+| fw=A0 0xE9 | PIND | read | PORTD input |
+| fw=A0 0xEA | DDRD | read | PORTD data direction |
+| fw=A0 0xEB | PORTD | read | PORTD pin data |
+| fw=A0 0xEC | MCUSR | read | MCUSR register |
+| fw=A0 0xED | MCUCR | read | MCUCR register |
+| fw=A0 0xEE | PORTCR | read | PORTCR register |
+| fw=A0 0xEF | PRR | read | PRR register |
 
-Only with special debug firmware version 0xA0 the PINx,DDRx,PORTx registers are accessible.
+Only with special debug firmware version 0xAx the PINx,DDRx,PORTx registers are accessible.
 
 ### Raspberry Pi GPIO connection
 
