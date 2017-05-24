@@ -41,6 +41,10 @@ Embedded ATtiny88 controlling LED2472G shift register, joystick and ID EEPROM wr
 | 0xA8-0xAF | red 57-63 | read/write | line8 col1-8 red |
 | 0xB0-0xB7 | green 57-63 | read/write | line8 col1-8 green |
 | 0xB8-0xBF | blue 57-63 | read/write | line8 col1-8 blue |
+| 0xC0-0xC3 | LED2472G CONFIG | read | CFG 7-0, 15-8, 23-16, (unavailable 31-24) |
+| 0xC4-0xC7 | LED2472G GAIN | read | GAIN 7-0, 15-8, 23-16, (unavailable 31-24) |
+| 0xC8-0xCB | LED2472G ERROR | read | ERROR 7-0, 15-8, 23-16, (unavailable 31-24) |
+| 0xCC-0xCF | LED2472G THERMAL | read | THERMAL 7-0, 15-8, 23-16, (unavailable 31-24) |
 | fw=A0 0xE0 | PINA | read | PORTA input |
 | fw=A0 0xE1 | DDRA | read | PORTA data direction |
 | fw=A0 0xE2 | PORTA | read | PORTA pin data |
