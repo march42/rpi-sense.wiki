@@ -5,6 +5,7 @@ Embedded ATtiny88 controlling LED2472G shift register, joystick and ID EEPROM wr
 * Micro Controller ATtiny88 [manufacturer data sheet](ATtiny88__doc8008.pdf)
 * LED shift register LED2472G [manufacturer data sheet](LED2472G__en.DM00084263.pdf)
 * Serial ID EEPROM CAT24C32 [manufacturer data sheet](CAT24C32-D.PDF)
+* nxp [I&sup2;C bus specification](nxp--UM10204.pdf)
 
 ### Registers of I2C slave
 
@@ -14,9 +15,10 @@ Embedded ATtiny88 controlling LED2472G shift register, joystick and ID EEPROM wr
 | 0xF1 | I2C_VER Version | read only | firmware version |
 | 0xF2 | I2C_KEYS Joystick | read only | joystick status (0,0,0,C,CTR,A,B,D) |
 | 0xF3 | I2C_EE_WP ID EEPROM write protect | read/write | disable EEPROM write protection |
-| 0xF4 | WDTCSR Watchdog Control Register | read/write | watchdog timer control register wdt_reg |
-| 0xF5 | SMCR Sleep Mode Control Register | read/write | sleep mode control register |
+| 0xF4 | WDTCSR Watchdog Control Register | read/_write_ | watchdog timer control register wdt_reg |
+| 0xF5 | SMCR Sleep Mode Control Register | read/_write_ | sleep mode control register |
 | 0xF6 | I2C_WDC | read only | watchdog interrupt counter |
+| 0xF7 | TOV0C | read only | TOV0 interrupt counter tTOV0=32768ns |
 | 0x00-0x07 | red 1-8 | read/write | line1 col1-8 red |
 | 0x08-0x0F | green 1-8 | read/write | line1 col1-8 green |
 | 0x10-0x17 | blue 1-8 | read/write | line1 col1-8 blue |
@@ -41,28 +43,34 @@ Embedded ATtiny88 controlling LED2472G shift register, joystick and ID EEPROM wr
 | 0xA8-0xAF | red 57-63 | read/write | line8 col1-8 red |
 | 0xB0-0xB7 | green 57-63 | read/write | line8 col1-8 green |
 | 0xB8-0xBF | blue 57-63 | read/write | line8 col1-8 blue |
-| 0xC0-0xC3 | LED2472G CONFIG | read | CFG 7-0, 15-8, 23-16, (unavailable 31-24) |
-| 0xC4-0xC7 | LED2472G GAIN | read | GAIN 7-0, 15-8, 23-16, (unavailable 31-24) |
+| 0xC0-0xC3 | LED2472G CONFIG | read/write | CFG 7-0, 15-8, 23-16, (write indicator 31-24) |
+| 0xC4-0xC7 | LED2472G GAIN | read/write | GAIN 7-0, 15-8, 23-16, (write indicator 31-24) |
 | 0xC8-0xCB | LED2472G ERROR | read | ERROR 7-0, 15-8, 23-16, (unavailable 31-24) |
 | 0xCC-0xCF | LED2472G THERMAL | read | THERMAL 7-0, 15-8, 23-16, (unavailable 31-24) |
-| fw=A0 0xE0 | PINA | read | PORTA input |
-| fw=A0 0xE1 | DDRA | read | PORTA data direction |
-| fw=A0 0xE2 | PORTA | read | PORTA pin data |
-| fw=A0 0xE3 | PINB | read | PORTB input |
-| fw=A0 0xE4 | DDRB | read | PORTB data direction |
-| fw=A0 0xE5 | PORTB | read | PORTB pin data |
-| fw=A0 0xE6 | PINC | read | PORTC input |
-| fw=A0 0xE7 | DDRC | read | PORTC data direction |
-| fw=A0 0xE8 | PORTC | read | PORTC pin data |
-| fw=A0 0xE9 | PIND | read | PORTD input |
-| fw=A0 0xEA | DDRD | read | PORTD data direction |
-| fw=A0 0xEB | PORTD | read | PORTD pin data |
-| fw=A0 0xEC | MCUSR | read | MCUSR register |
-| fw=A0 0xED | MCUCR | read | MCUCR register |
-| fw=A0 0xEE | PORTCR | read | PORTCR register |
-| fw=A0 0xEF | PRR | read | PRR register |
+| 0xE0 | PINA | _read_/_write_ | PORTA input |
+| 0xE1 | DDRA | _read_/_write_ | PORTA data direction |
+| 0xE2 | PORTA | _read_/_write_ | PORTA pin data |
+| 0xE3 | PINB | _read_/_write_ | PORTB input |
+| 0xE4 | DDRB | _read_/_write_ | PORTB data direction |
+| 0xE5 | PORTB | _read_/_write_ | PORTB pin data |
+| 0xE6 | PINC | _read_/_write_ | PORTC input |
+| 0xE7 | DDRC | _read_/_write_ | PORTC data direction |
+| 0xE8 | PORTC | _read_/_write_ | PORTC pin data |
+| 0xE9 | PIND | _read_/_write_ | PORTD input |
+| 0xEA | DDRD | _read_/_write_ | PORTD data direction |
+| 0xEB | PORTD | _read_/_write_ | PORTD pin data |
+| 0xEC | MCUSR | _read_/_write_ | MCUSR register |
+| 0xED | MCUCR | _read_/_write_ | MCUCR register |
+| 0xEE | PORTCR | _read_/_write_ | PORTCR register |
+| 0xEF | PRR | _read_/_write_ | PRR register |
 
-Only with special debug firmware version 0xAx the PINx,DDRx,PORTx registers are accessible.
+_LED registers 0xC0-0xCF are accessible if firmware compiled with -D**USE_LEDREAD** or -D**USE_LEDWRITE**._
+_Writing is possible if firmware compiled with -D**USE_LEDWRITE**._
+
+_CPU registers 0xE0-0xEF are accessible if firmware compiled without -D**NDEBUG** or with -D**USE_REGWRITE**._
+_Writing is possible if firmware compiled with -D**USE_REGWRITE**. This will additionally enable writing to registers 0xF4 and 0xF5._
+
+_Writing **0x42** to **Who-Am-I** register 0xF0 `i2cset -y 1 0x46 0xF0 0x42` will perform a watchdog reset of the ATtiny88 CPU._
 
 ### Raspberry Pi GPIO connection
 
