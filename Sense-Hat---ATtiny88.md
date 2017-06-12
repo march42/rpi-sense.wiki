@@ -18,7 +18,7 @@ Embedded ATtiny88 controlling LED2472G shift register, joystick and ID EEPROM wr
 | 0xF4 | WDTCSR Watchdog Control Register | read/_write_ | watchdog timer control register wdt_reg |
 | 0xF5 | SMCR Sleep Mode Control Register | read/_write_ | sleep mode control register |
 | 0xF6 | I2C_WDC | read only | watchdog interrupt counter |
-| 0xF7 | TOV0C | read only | TOV0 interrupt counter tTOV0=32768ns |
+| 0xF7 | TOV0C | read only | TOV0 interrupt counter tTOV0=32768&micro;s |
 | 0x00-0x07 | red 1-8 | read/write | line1 col1-8 red |
 | 0x08-0x0F | green 1-8 | read/write | line1 col1-8 green |
 | 0x10-0x17 | blue 1-8 | read/write | line1 col1-8 blue |
